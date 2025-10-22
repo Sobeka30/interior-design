@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Furniture Customization</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-image: url('images/squ.jpg'); /* background for the whole page */
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .container {
+      padding: 30px;
+      border-radius: 10px;
+      background-image: url('images/squ2.jpeg'); /* background for the form */
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+      width: 350px;
+      color: #333;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+    }
+
+    select, input[type="number"] {
+      padding: 5px;
+      width: 100%;
+      margin-top: 5px;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      width: 100%;
+    }
+
+    #book-btn {
+      background-color: #28a745; /* Green */
+      color: white;
+    }
+
+    #book-btn:hover {
+      background-color: #218838;
+    }
+  </style>
+</head>
+<body>
+  
+
+  <div class="container">
+    <h2>Customize Your Design</h2>
+    <form action="square.php" method="post">
+      
+      <label for="color">Choose Interior Color:</label>
+      <select id="color" name="color" required>
+        <option value="">Select color</option>
+        <optgroup label="Warm Colors">warm colors
+          <option value="red">Red</option>
+          <option value="orange">Orange</option>
+          <option value="yellow">Yellow</option>
+          <option value="tan">Tan</option>
+          <option value="gold">Gold</option>
+        </optgroup>
+        <optgroup label="Cool Colors">cool colors
+          <option value="blue">Blue</option>
+          <option value="green">Green</option>
+          <option value="teal">teal</option>
+          <option value="aquamarine">aquamarine</option>
+          <option value="purple">purple</option>
+          <option value="seafoam">seafoam</option>
+        </optgroup>
+        <optgroup label="Neutrals">neutrals
+          <option value="beige">Beige</option>
+          <option value="grey">Grey</option>
+          <option value="cream">cream</option>
+          <option value="brown">brown</option>
+          <option value="white">white</option>
+        </optgroup>
+      </select>
+
+    
+      <label for="material">Choose Material Type:</label>
+      <select id="material" name="material" required>
+        <option value="">Select material</option>
+        <option value="leather">Leather</option>
+        <option value="fabric">Fabric</option>
+        <option value="wood">Wood</option>
+        <option value="metal">Metal</option>
+        <option value="glass">Glass</option>
+        <option value="stone">Stone</option>
+        <option value="ceramic">Ceramic</option>
+        <option value="tile">Tile</option>
+        <option value="synthetic">Synthetic</option>
+        <option value="Bamboo">Bamboo</option>
+        <option value="granite">Granite</option>
+      </select>
+    
+      <label for="sqft">Enter Square Feet:</label>
+      <input type="number" id="sqft" name="sqft" placeholder="e.g. 350" required />
+    
+      <button id="book-btn" type="submit">Book Expert</button>
+    </form>
+    
+  </div>
+
+</body>
+</html>

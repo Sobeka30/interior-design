@@ -1,0 +1,65 @@
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var calendarEl = document.getElementById('calendar');
+  
+      var calendar = new FullCalendar.Calendar(calendarEl, {
+        initialView: 'dayGridMonth',
+        selectable: true,
+        select: function (info) {
+          document.getElementById('selectedDate').value = info.startStr;
+        },
+        events: 'insert.php?action=getEvents',
+        eventDidMount: function(info) {
+    let booked = info.event.extendedProps.booked;
+  
+    if (booked >= 4) {
+      info.el.style.backgroundColor = 'red';
+      info.el.style.borderColor = 'red';
+    } else if (booked >= 2) {
+      info.el.style.backgroundColor = 'orange';
+      info.el.style.borderColor = 'orange';
+    } else {
+      info.el.style.backgroundColor = 'green';
+      info.el.style.borderColor = 'green';
+    }
+  }
+  
+      });
+  
+      calendar.render();
+    });
+  
+    function validate() {
+      var form = document.myForm;
+  
+      if (form.zip.value === "" || isNaN(form.zip.value) || form.zip.value.length != 6) {
+        alert("Please provide a 6-digit ZIP code.");
+        return false;
+      }
+  
+      if (form.cardnumber.value.length !== 16 || isNaN(form.cardnumber.value)) {
+        alert("Enter a valid 16-digit card number.");
+        return false;
+      }
+  
+      if (form.expyear.value < new Date().getFullYear()) {
+        alert("Enter a valid expiration year.");
+        return false;
+      }
+  
+      var cvv = form.cvv.value;
+      if (cvv.length < 3 || cvv.length > 4 || isNaN(cvv)) {
+        alert("Enter a valid CVV number.");
+        return false;
+      }
+  
+      return true;
+    }
+  
+  const urlParams = new URLSearchParams(window.location.search);
+  document.getElementById('expertInput').value = urlParams.get('expert');
+  
+  document.querySelector('input[name="expert"]').value = urlParams.get('expert');
+  document.getElementById('rateDisplay').textContent = `$${urlParams.get('rate')}/hr`;
+  
+  </script>

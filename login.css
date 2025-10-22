@@ -1,0 +1,106 @@
+/* Layout setup */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  background-image: url('images/log.jpg');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: linear-gradient(90deg, #2c3e50, #3498db);
+  color: white;
+  text-align: center;
+  padding: 20px 0;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+}
+header h1 {
+  margin: 0;
+  font-size: 28px;
+  letter-spacing: 2px;
+  font-weight: 600;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Push content below fixed header */
+.main-content {
+  flex: 1;
+  padding-top: 100px;
+}
+
+/* Login container */
+.login-container {
+  width: 320px;
+  padding: 25px;
+  margin: auto;
+  margin-bottom: 37px;
+  background-image: url('blured.webp');
+  background-size: cover;
+  background-position: center;
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+
+
+/* Form styling */
+.form-group {
+  margin-bottom: 15px;
+}
+.form-group input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #e0bdaf;
+  border-radius: 4px;
+  /* color: #e0bdaf; */
+}
+.form-group input:focus {
+  border-color: #007BFF;
+  outline: none;
+}
+.btn {
+  width: 100%;
+  padding: 10px;
+  background-color: #007BFF;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.btn:hover {
+  background-color: #0056b3;
+}
+
+/* Footer always at bottom */
+#footer {
+  background: linear-gradient(90deg, #2c3e50, #3498db);
+  padding: 20px 0;
+  text-align: center;
+  color: white;
+}
+#footer .social ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+}
+#footer .social ul li a {
+  color: #090b02;
+  font-size: 24px;
+  transition: color 0.3s;
+}
+#footer .social ul li a:hover {
+  color: #eee;
+}

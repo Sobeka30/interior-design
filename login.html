@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LOGIN</title>
+  <link rel="stylesheet" href="login.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</head>
+<body>
+  <header>
+    <h1>INTERIOR DESIGN STUDIO</h1>
+  </header>
+<br><br><br>
+
+  <div class="login-container">
+    <h2>WELCOME</h2>
+    <form action="insert_login.php" method="post">
+      <div class="form-group">
+        <input type="text" id="firstname" name="firstname" placeholder="Firstname" required>
+      </div>
+      <div class="form-group">
+        <input type="text" id="lastname" name="lastname" placeholder="Lastname" required>
+      </div>
+      <div class="form-group">
+        <input type="tel" id="contact" name="contact" placeholder="Contact" required>
+      </div>
+      <input type="submit" class="btn" value="Login">
+    </form>
+  </div>
+  
+  <br><br><br><br><br><br><br><br><br>
+
+  <div id="footer">
+    <div class="social">
+      <ul>
+        <li><a href="https://www.facebook.com" onclick="alert('Thank you for visiting Facebook.');"><i class="fab fa-facebook"></i></a></li>
+        <li><a href="https://twitter.com" onclick="alert('Thank you for visiting Twitter.');"><i class="fab fa-twitter"></i></a></li>
+        <li><a href="https://en.wikipedia.org/wiki/Google%2B" onclick="alert('Thank you for visiting Wikipedia.');"><i class="fab fa-google-plus"></i></a></li>
+        <li><a href="https://in.pinterest.com" onclick="alert('Thank you for visiting Pinterest.');"><i class="fab fa-pinterest"></i></a></li>
+        <li><a href="https://www.youtube.com" onclick="alert('Thank you for visiting YouTube.');"><i class="fab fa-youtube"></i></a></li>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>

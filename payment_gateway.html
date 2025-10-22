@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Appointment Booking</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"/>
+  <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.css" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js"></script>
+   <link rel="stylesheet" href="payment_gateway.css">
+
+</head>
+<body>
+
+<h2>Select Appointment</h2>
+
+<div id="calendar"></div>
+
+
+<h2>Payment Gateway</h2>
+<!-- <p>Select an Expert:
+  <a href="payment_gateway.html?expert=Shanmathi&rate=45" style="margin-right: 10px;">Shanmathi</a>
+  <a href="payment_gateway.html?expert=Sobeka&rate=35" style="margin-right: 10px;">Sobeka</a>
+  <a href="payment_gateway.html?expert=Syedali%20Fathima&rate=42">Syedali Fathima</a>
+</p> -->
+
+
+<div class="container">
+  <form action="insert.php" method="POST" name="myForm" onsubmit="return validate();">
+    <div class="row">
+      <div class="col-50">
+        <h3>Billing Address</h3>
+        <label><i class="fa fa-user"></i> Name</label>
+        <input type="text" name="firstname" placeholder="Your Name" required />
+
+        <input type="hidden" name="expert" id="expertInput"/>
+        <p><strong>Rate:</strong> <span id="rateDisplay"></span></p>
+
+
+        <label><i class="fa fa-envelope"></i> Email</label>
+        <input type="email" name="email" placeholder="abc@example.com" required />
+
+        <label><i class="fa fa-address-card-o"></i> Address</label>
+        <input type="text" name="address1" placeholder="Street address" />
+
+        <label><i class="fa fa-institution"></i> City</label>
+        <input type="text" name="city" placeholder="City" required />
+
+        <label>State</label>
+        <input type="text" name="state_name" placeholder="State" required />
+
+        <label>ZIP Code</label>
+        <input type="text" name="zip" placeholder="ZIP Code" />
+      </div>
+
+      <div class="col-50">
+        <h3>Payment</h3>
+        <label>Accepted Cards</label>
+        <div class="icon-container">
+          <i class="fa fa-cc-visa" style="color:navy;"></i>
+          <i class="fa fa-cc-amex" style="color:blue;"></i>
+          <i class="fa fa-cc-mastercard" style="color:red;"></i>
+          <i class="fa fa-cc-discover" style="color:orange;"></i>
+        </div>
+
+        <label>Name on Card</label>
+        <input type="text" name="cardname" placeholder="Full Name" required />
+
+        <label>Card Number</label>
+        <input type="text" name="cardnumber" placeholder="1111222233334444" maxlength="16" required />
+
+        <label>Exp Month</label>
+        <input type="text" name="expmonth" placeholder="August" required />
+
+        <label>Exp Year</label>
+        <input type="text" name="expyear" placeholder="2025" required />
+
+        <label>CVV</label>
+        <input type="text" name="cvv" placeholder="123" maxlength="4" required />
+      </div>
+    </div>
+
+    <label>Select Appointment Date</label>
+    <input type="text" name="appointment_date" id="selectedDate" readonly required />
+
+    <label><input type="checkbox" checked /> Shipping address same as billing</label>
+
+    <input type="submit" value="Book Appointment" class="btn" />
+  </form>
+</div>
+
+<script>
+  const urlParams = new URLSearchParams(window.location.search);
+  const expert = urlParams.get('expert');
+  const rate = urlParams.get('rate');
+
+  // Fill hidden input and rate display
+  document.getElementById('expertInput').value = expert;
+  document.getElementById('rateDisplay').textContent = `$${rate}/hr`;
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var calendarEl = document.getElementById('calendar');
+
+    var calendar = new FullCalendar.Calendar(calendarEl, {
+      initialView: 'dayGridMonth',
+      selectable: true,
+      select: function (info) {
+        document.getElementById('selectedDate').value = info.startStr;
+      },
+      events: 'insert.php?action=getEvents&expert=' + encodeURIComponent(expert),
+      eventDidMount: function(info) {
+        let booked = info.event.extendedProps.booked;
+
+        if (booked >= 4) {
+          info.el.style.backgroundColor = 'red';
+          info.el.style.borderColor = 'red';
+        } else if (booked >= 3) {
+          info.el.style.backgroundColor = 'orange';
+          info.el.style.borderColor = 'orange';
+        }else if (booked >= 2) {
+          info.el.style.backgroundColor = 'lightgreen';
+          info.el.style.borderColor = 'lightgreen';
+        } else {
+          info.el.style.backgroundColor = 'green';
+          info.el.style.borderColor = 'green';
+        }
+      }
+    });
+
+    calendar.render();
+  });
+
+  function validate() {
+    var form = document.myForm;
+
+    if (form.zip.value === "" || isNaN(form.zip.value) || form.zip.value.length != 6) {
+      alert("Please provide a 6-digit ZIP code.");
+      return false;
+    }
+
+    if (form.cardnumber.value.length !== 16 || isNaN(form.cardnumber.value)) {
+      alert("Enter a valid 16-digit card number.");
+      return false;
+    }
+
+    if (form.expyear.value < new Date().getFullYear()) {
+      alert("Enter a valid expiration year.");
+      return false;
+    }
+
+    var cvv = form.cvv.value;
+    if (cvv.length < 3 || cvv.length > 4 || isNaN(cvv)) {
+      alert("Enter a valid CVV number.");
+      return false;
+    }
+
+    return true;
+  }
+</script>
+
+
+</body>
+</html>
